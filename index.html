@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI 员工智能体框架选型建议</title>
+  <title>AI 员工智能体框架选型评估</title>
   <style>
     :root{
       --ink:#172033;
-      --muted:#5f6b7a;
-      --line:#d9e1ea;
-      --bg:#f7f9fc;
-      --paper:#ffffff;
-      --blue:#2563eb;
-      --green:#15803d;
-      --amber:#b45309;
-      --red:#b91c1c;
+      --muted:#5d6a7c;
+      --line:#dbe3ee;
+      --bg:#f6f8fb;
+      --paper:#fff;
+      --blue:#245fd6;
+      --green:#14803c;
+      --amber:#b15d0b;
+      --red:#b42318;
       --soft-blue:#eef5ff;
-      --soft-green:#ecfdf3;
+      --soft-green:#edfdf4;
       --soft-amber:#fff7ed;
-      --soft-red:#fef2f2;
+      --soft-red:#fff1f1;
+      --soft-gray:#eef2f6;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -28,32 +29,38 @@
       color:var(--ink);
       font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;
     }
-    .wrap{max-width:1120px;margin:0 auto;padding:34px 22px 72px}
-    .hero{
-      padding:28px 0 22px;
-      border-bottom:1px solid var(--line);
-    }
-    h1{margin:0 0 10px;font-size:32px;line-height:1.22;letter-spacing:0}
-    .sub{max-width:900px;color:var(--muted);font-size:15px;margin:0}
+    .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 78px}
+    .hero{padding:30px 0 24px;border-bottom:1px solid var(--line)}
+    h1{margin:0 0 10px;font-size:33px;line-height:1.22;letter-spacing:0}
+    h2{margin:38px 0 14px;font-size:22px;line-height:1.35;letter-spacing:0}
+    h3{margin:0 0 9px;font-size:18px;line-height:1.42}
+    h4{margin:18px 0 8px;font-size:15px;color:#334155}
+    p{margin:8px 0}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    ul,ol{margin:8px 0 0;padding-left:20px}
+    li{margin:5px 0}
+    code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.92em;background:#edf2f7;border-radius:5px;padding:1px 5px}
+    .sub{max-width:960px;color:var(--muted);font-size:15px;margin:0}
     .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .tag{
+    .tag,.badge{
       display:inline-flex;
       align-items:center;
-      min-height:28px;
-      padding:3px 10px;
+      min-height:26px;
+      padding:2px 9px;
       border:1px solid var(--line);
       border-radius:7px;
       background:#fff;
       color:#334155;
       font-size:12px;
-      font-weight:700;
+      font-weight:750;
+      white-space:nowrap;
     }
-    .tag.primary{border-color:#bfdbfe;background:var(--soft-blue);color:#1d4ed8}
-    .tag.good{border-color:#bbf7d0;background:var(--soft-green);color:var(--green)}
-    .tag.warn{border-color:#fed7aa;background:var(--soft-amber);color:var(--amber)}
-    h2{margin:36px 0 14px;font-size:22px;line-height:1.35;letter-spacing:0}
-    h3{margin:0 0 8px;font-size:17px;line-height:1.4}
-    p{margin:8px 0}
+    .tag.primary,.badge.strong{border-color:#bfdbfe;background:var(--soft-blue);color:#1d4ed8}
+    .tag.good,.badge.best{border-color:#bbf7d0;background:var(--soft-green);color:var(--green)}
+    .tag.warn,.badge.mid{border-color:#fed7aa;background:var(--soft-amber);color:var(--amber)}
+    .badge.weak{border-color:#fecaca;background:var(--soft-red);color:var(--red)}
+    .badge.neutral{background:var(--soft-gray);color:#475569}
     .lead{
       margin-top:18px;
       padding:18px 20px;
@@ -63,310 +70,802 @@
     }
     .lead strong{font-size:18px;color:#1d4ed8}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .panel{
       background:var(--paper);
       border:1px solid var(--line);
       border-radius:8px;
       padding:18px 20px;
     }
-    .panel.tight{padding:15px 16px}
     .panel.good{border-color:#bbf7d0;background:var(--soft-green)}
     .panel.warn{border-color:#fed7aa;background:var(--soft-amber)}
     .panel.risk{border-color:#fecaca;background:var(--soft-red)}
-    ul{margin:8px 0 0;padding-left:19px}
-    li{margin:5px 0}
-    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-    th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-    th{background:#eef2f7;color:#334155;font-size:13px}
-    tr:last-child td{border-bottom:0}
-    .rank{font-weight:800;color:var(--blue);white-space:nowrap}
-    .fit{font-weight:800;white-space:nowrap}
-    .fit.best{color:var(--green)}
-    .fit.ok{color:var(--amber)}
-    .fit.no{color:var(--red)}
     .note{color:var(--muted);font-size:13px}
-    .plain{background:transparent;border:0;padding:0}
-    .decision-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .score{display:flex;gap:8px;align-items:center;margin:4px 0}
-    .bar{height:8px;border-radius:999px;background:#e5e7eb;flex:1;overflow:hidden}
-    .bar span{display:block;height:100%;background:var(--blue)}
-    code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.92em;background:#eef2f7;border-radius:5px;padding:1px 5px}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+    table{width:100%;border-collapse:collapse;background:#fff;min-width:900px}
+    th,td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+    th{background:#eef2f7;color:#334155;font-size:12.5px;white-space:nowrap}
+    tr:last-child td{border-bottom:0}
+    td:first-child{font-weight:800;white-space:nowrap}
+    .fw{margin:18px 0 24px}
+    .fw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+    .fw-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .rank{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;border-radius:7px;background:var(--blue);color:#fff;font-weight:850}
+    .rank.alt{background:#64748b}
+    .dim-list{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px 14px;
+      margin:12px 0;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fbfcfe;
+    }
+    .dim{display:grid;grid-template-columns:106px 1fr;gap:8px;align-items:start}
+    .dim b{color:#334155}
+    .compare{
+      border-left:3px solid var(--blue);
+      background:#f8fbff;
+      padding:10px 13px;
+      border-radius:0 8px 8px 0;
+      margin-top:12px;
+    }
+    .decision{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+    .source-list{columns:2}
     .footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-    @media (max-width:860px){
-      .grid,.two,.decision-list{grid-template-columns:1fr}
+    @media (max-width:900px){
       .wrap{padding:26px 16px 56px}
-      h1{font-size:27px}
-      table{display:block;overflow-x:auto}
-      th,td{min-width:150px}
+      h1{font-size:28px}
+      .grid,.two,.decision,.dim-list{grid-template-columns:1fr}
+      .source-list{columns:1}
+      .dim{grid-template-columns:96px 1fr}
+      table{min-width:760px}
     }
   </style>
 </head>
 <body>
 <main class="wrap">
   <section class="hero">
-    <h1>AI 员工智能体框架选型建议</h1>
-    <p class="sub">这是一份给程序员和产品经理共同阅读的决策说明。目标不是罗列所有资料，而是回答一个问题：在当前 AI 项目管理平台里，应该优先选择哪个智能体运行框架，以及选择它要承担哪些代价。</p>
+    <h1>AI 员工智能体框架选型评估</h1>
+    <p class="sub">这版文档面向程序员和产品经理共同阅读。它不再只给一个简短结论，而是按统一能力维度拆开评估每个框架：强在哪里、弱在哪里、和其他框架相比差异在哪里、什么情况下应该选或不选。</p>
     <div class="meta">
-      <span class="tag primary">结论优先</span>
+      <span class="tag primary">详细评估版</span>
       <span class="tag good">主推 PydanticAI</span>
-      <span class="tag warn">建议先钉 V1 版本</span>
-      <span class="tag">面向人工最终决策</span>
+      <span class="tag warn">保留 LangGraph 作为强备选</span>
+      <span class="tag">以人工最终决策为目标</span>
     </div>
   </section>
 
   <section class="lead">
-    <strong>一句话结论：优先选择 PydanticAI。</strong>
-    <p>它最适合当前项目的核心约束：公司网关是 OpenAI Chat Completions 兼容协议，后端是 Python/FastAPI，AI 员工需要稳定输出结构化结果，并且要保留现有计费、日志、工具调用和人工审批链路。</p>
+    <strong>当前建议：PydanticAI 仍是首选，但不是所有维度都第一。</strong>
+    <p>如果目标是尽快把 AI 员工动作嵌入现有 Python/FastAPI 后端，并保留公司网关、结构化输出、计费日志和人工审批，PydanticAI 的综合落地成本最低。若未来重点转向多阶段、长时间挂起、复杂审批流，LangGraph 的优先级会提高。若团队要押注某个生态，例如 OpenAI、Google、Microsoft 或 Claude 原生体验，也有对应的备选，但要接受各自的生态绑定和集成成本。</p>
   </section>
 
   <section>
-    <h2>1. 先看决策结论</h2>
+    <h2>1. 本次选型看哪些能力</h2>
     <div class="grid">
+      <article class="panel">
+        <h3>业务可控性</h3>
+        <ul>
+          <li>AI 输出能否稳定成结构化对象。</li>
+          <li>涉及审批、费用、项目状态时能否人工介入。</li>
+          <li>能否解释用了哪些工具、资料和成本。</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>技术接入成本</h3>
+        <ul>
+          <li>能否接现有 OpenAI Chat Completions 兼容网关。</li>
+          <li>能否嵌入 FastAPI 和后台 worker。</li>
+          <li>是否需要额外服务、数据库或托管平台。</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>长期演进空间</h3>
+        <ul>
+          <li>能否挂 MCP 工具、知识库、项目记忆。</li>
+          <li>能否把方法论沉淀成 Skill 或可复用能力。</li>
+          <li>能否支持复杂流程、长任务和恢复。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 总体排序和一句话判断</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>排序</th>
+            <th>框架</th>
+            <th>本项目适配度</th>
+            <th>最强项</th>
+            <th>最大短板</th>
+            <th>决策建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#1</td>
+            <td>PydanticAI</td>
+            <td><span class="badge best">最推荐</span></td>
+            <td>结构化输出、FastAPI/Pydantic 贴合、自定义网关接入成本低。</td>
+            <td>长流程持久化、记忆/RAG、Skill 渐进披露不是全内置。</td>
+            <td>先选它做 AI 员工动作运行时。</td>
+          </tr>
+          <tr>
+            <td>#2</td>
+            <td>LangGraph</td>
+            <td><span class="badge strong">强备选</span></td>
+            <td>状态机、长流程、人工审批、持久恢复。</td>
+            <td>概念和工程复杂度高，容易过度设计。</td>
+            <td>当流程复杂度明确上升时优先考虑。</td>
+          </tr>
+          <tr>
+            <td>#3</td>
+            <td>OpenAI Agents SDK</td>
+            <td><span class="badge mid">可选</span></td>
+            <td>工具、MCP、handoff、guardrails 和 OpenAI 生态。</td>
+            <td>部分托管能力绑定 OpenAI 后端，自定义网关下要绕开。</td>
+            <td>适合想贴近 OpenAI 官方生态的团队。</td>
+          </tr>
+          <tr>
+            <td>#4</td>
+            <td>Agno</td>
+            <td><span class="badge mid">观察</span></td>
+            <td>产品化能力全，内置 memory、knowledge、storage、guardrails。</td>
+            <td>和现有严格计费/网关合同的贴合度要实测。</td>
+            <td>适合作为快速产品化框架备选。</td>
+          </tr>
+          <tr>
+            <td>#5</td>
+            <td>LlamaIndex Workflows</td>
+            <td><span class="badge mid">局部强</span></td>
+            <td>RAG、索引、文档检索和知识库工作流。</td>
+            <td>作为主 Agent 运行时不如前三直接。</td>
+            <td>更适合作为知识库/RAG 层，而不是总运行时。</td>
+          </tr>
+          <tr>
+            <td>#6</td>
+            <td>Google ADK</td>
+            <td><span class="badge mid">条件适合</span></td>
+            <td>Google/Gemini/Vertex 生态、多 Agent 和 session state。</td>
+            <td>当前项目不是 Google 技术栈优先。</td>
+            <td>只有在团队转向 Google 生态时才上升。</td>
+          </tr>
+          <tr>
+            <td>#7</td>
+            <td>Claude Agent SDK</td>
+            <td><span class="badge mid">协议变化后强</span></td>
+            <td>Claude 原生、MCP、Skills 渐进披露、权限控制。</td>
+            <td>当前公司网关是 OpenAI 兼容协议，不是 Anthropic 原生协议。</td>
+            <td>若网关切回 Claude/Anthropic 协议，它会明显上升。</td>
+          </tr>
+          <tr>
+            <td>#8</td>
+            <td>CrewAI</td>
+            <td><span class="badge mid">原型友好</span></td>
+            <td>角色制 Crew、Flows、记忆、知识和多人协作叙事。</td>
+            <td>生产级严格控制、成本归因和底层可控性弱于 PydanticAI/LangGraph。</td>
+            <td>适合原型和业务演示，不建议做当前主运行时。</td>
+          </tr>
+          <tr>
+            <td>#9</td>
+            <td>Letta</td>
+            <td><span class="badge mid">记忆层强</span></td>
+            <td>长期记忆、状态化 Agent、自管理记忆。</td>
+            <td>运行时较重，和当前网关/结构化动作不够贴合。</td>
+            <td>可作为记忆服务候选，不建议作为第一运行时。</td>
+          </tr>
+          <tr>
+            <td>#10</td>
+            <td>AutoGen / Microsoft Agent Framework</td>
+            <td><span class="badge mid">谨慎观察</span></td>
+            <td>多 Agent 会话、Microsoft 企业生态、工作流和 checkpoint。</td>
+            <td>AutoGen 与 Microsoft Agent Framework 演进关系需要谨慎处理。</td>
+            <td>若团队在 Microsoft/Azure 生态，可重新评估。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 能力维度矩阵</h2>
+    <p class="note">这里的“强/中/弱”不是框架绝对水平，而是针对当前项目约束：公司网关、FastAPI 后端、AI 员工动作、结构化输出、计费日志、人工审批。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>框架</th>
+            <th>自定义网关</th>
+            <th>结构化输出</th>
+            <th>工具 / MCP</th>
+            <th>Skill / 方法论</th>
+            <th>记忆 / RAG</th>
+            <th>编排 / 人在环 / 持久化</th>
+            <th>可观测 / 成本</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PydanticAI</td>
+            <td><span class="badge best">强</span> OpenAI 兼容网关接入顺。</td>
+            <td><span class="badge best">强</span> Pydantic 模型校验最贴合。</td>
+            <td><span class="badge strong">强</span> 工具和 MCP 可自然挂载。</td>
+            <td><span class="badge mid">中</span> 需第三方或自建 loader。</td>
+            <td><span class="badge mid">中</span> 通过工具接 pgvector/KB。</td>
+            <td><span class="badge mid">中</span> 审批可做，长流程需外部持久化。</td>
+            <td><span class="badge strong">强</span> 能保留现有成本 hook。</td>
+          </tr>
+          <tr>
+            <td>LangGraph</td>
+            <td><span class="badge strong">强</span> 可通过 LangChain 或自定义模型层。</td>
+            <td><span class="badge mid">中</span> 能做，但不如 PydanticAI 直接。</td>
+            <td><span class="badge strong">强</span> LangChain 工具体系和 MCP 适配丰富。</td>
+            <td><span class="badge strong">强</span> Deep Agents 路线可做渐进披露。</td>
+            <td><span class="badge strong">强</span> 短期/长期记忆和 RAG 生态强。</td>
+            <td><span class="badge best">最强</span> 持久化、审批、恢复是核心优势。</td>
+            <td><span class="badge mid">中</span> LangSmith 强，但成本拆分仍要自己管。</td>
+          </tr>
+          <tr>
+            <td>OpenAI Agents SDK</td>
+            <td><span class="badge mid">中</span> 可走 OpenAI 兼容路径，但要避开 hosted 能力。</td>
+            <td><span class="badge strong">强</span> output_type 和 guardrails 成熟。</td>
+            <td><span class="badge best">强</span> 工具、MCP、handoff 很完整。</td>
+            <td><span class="badge mid">中</span> 普通 Agent 的 Skill 体验不如 Claude 原生。</td>
+            <td><span class="badge mid">中</span> session 强，RAG 需自建或走 OpenAI 后端。</td>
+            <td><span class="badge strong">强</span> handoff、approval、RunState 路线清晰。</td>
+            <td><span class="badge mid">中</span> 默认 tracing 需改造。</td>
+          </tr>
+          <tr>
+            <td>Agno</td>
+            <td><span class="badge mid">中</span> OpenAILike 可接，但成本/响应包要实测。</td>
+            <td><span class="badge strong">强</span> input/output 和 Pydantic 支持较完整。</td>
+            <td><span class="badge strong">强</span> 工具、MCP、AgentOS 能力丰富。</td>
+            <td><span class="badge strong">强</span> 官方已有 skills 概念。</td>
+            <td><span class="badge strong">强</span> memory、knowledge、storage 是核心卖点。</td>
+            <td><span class="badge strong">强</span> human-in-loop、guardrails、sessions 内置。</td>
+            <td><span class="badge mid">中</span> 框架监控有，但自定义成本仍需接入。</td>
+          </tr>
+          <tr>
+            <td>LlamaIndex</td>
+            <td><span class="badge mid">中</span> 可接自定义 LLM，但不是最省事。</td>
+            <td><span class="badge mid">中</span> 可做抽取和结构化工作流。</td>
+            <td><span class="badge mid">中</span> 工具能力足够，MCP 不是它最核心卖点。</td>
+            <td><span class="badge weak">弱</span> SKILL.md 渐进披露需自建。</td>
+            <td><span class="badge best">最强</span> 文档、索引、RAG 是主场。</td>
+            <td><span class="badge mid">中</span> Workflows 可编排，但不是最强审批引擎。</td>
+            <td><span class="badge mid">中</span> 可接观测，成本仍需自己管。</td>
+          </tr>
+          <tr>
+            <td>Google ADK</td>
+            <td><span class="badge mid">中</span> LiteLLM/自定义模型可接，但 Google 路线更顺。</td>
+            <td><span class="badge mid">中</span> 支持 state/output，但与现有 Pydantic 栈不如 PydanticAI。</td>
+            <td><span class="badge strong">强</span> 工具、多 Agent、MCP 能力完整。</td>
+            <td><span class="badge weak">弱</span> 方法论 Skill 需要自建。</td>
+            <td><span class="badge mid">中</span> Google/Vertex 路线强，自建路线成本高。</td>
+            <td><span class="badge strong">强</span> session state、多 Agent 编排较强。</td>
+            <td><span class="badge mid">中</span> Google 生态内更强。</td>
+          </tr>
+          <tr>
+            <td>Claude Agent SDK</td>
+            <td><span class="badge weak">弱</span> 当前 OpenAI 兼容网关下要转接。</td>
+            <td><span class="badge mid">中</span> Claude 原生好，但落库模型需额外约束。</td>
+            <td><span class="badge best">最强</span> Claude Code/SDK 的 MCP 和工具体验强。</td>
+            <td><span class="badge best">最强</span> Skills 渐进披露是原生优势。</td>
+            <td><span class="badge mid">中</span> 通过工具和 MCP 做，不是内置 RAG 平台。</td>
+            <td><span class="badge strong">强</span> 权限、hooks、用户确认能力强。</td>
+            <td><span class="badge mid">中</span> Claude 生态内可观测好，成本以网关为准。</td>
+          </tr>
+          <tr>
+            <td>CrewAI</td>
+            <td><span class="badge mid">中</span> 能接多模型，但要验证网关细节。</td>
+            <td><span class="badge mid">中</span> 支持结构化输出，但生产控制弱于 PydanticAI。</td>
+            <td><span class="badge strong">强</span> tools、MCP、crews 叙事完整。</td>
+            <td><span class="badge strong">强</span> Skills 和角色制贴近 AI 员工叙事。</td>
+            <td><span class="badge strong">强</span> memory、knowledge、flows 内置。</td>
+            <td><span class="badge mid">中</span> Flows 可做，严格审批和恢复需实测。</td>
+            <td><span class="badge mid">中</span> usage 有，精确成本归因要自建。</td>
+          </tr>
+          <tr>
+            <td>Letta</td>
+            <td><span class="badge weak">弱</span> 不是为当前网关合同设计。</td>
+            <td><span class="badge mid">中</span> 可作为 Agent 平台，但不适合只做动作输出。</td>
+            <td><span class="badge strong">强</span> tools、MCP 和状态化 Agent 能力强。</td>
+            <td><span class="badge mid">中</span> Skills 在 Letta Code 里更清晰。</td>
+            <td><span class="badge best">最强</span> 长期记忆、自编辑记忆是核心优势。</td>
+            <td><span class="badge mid">中</span> 状态持久强，业务流程编排不是主场。</td>
+            <td><span class="badge mid">中</span> steps/trace 有，成本仍需结合网关。</td>
+          </tr>
+          <tr>
+            <td>AutoGen / MAF</td>
+            <td><span class="badge strong">强</span> AutoGen 对 OpenAI-compatible base_url 友好。</td>
+            <td><span class="badge mid">中</span> 能做，但要避免 response_format 冲突。</td>
+            <td><span class="badge strong">强</span> MCP、多 Agent、工具体系完整。</td>
+            <td><span class="badge weak">弱</span> SKILL.md 渐进披露需自建。</td>
+            <td><span class="badge strong">强</span> Memory protocol、Redis/Chroma/Mem0 等可接。</td>
+            <td><span class="badge strong">强</span> MAF 工作流和 checkpoint 路线强。</td>
+            <td><span class="badge mid">中</span> OTel 有，成本拆分仍外置。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 每个框架的详细判断</h2>
+
+    <article class="panel fw" id="pydanticai">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank">#1</span><h3>PydanticAI</h3><span class="badge best">首选运行时</span></div>
+        <span class="note">适合：结构化 AI 员工动作、FastAPI 后端、自定义网关</span>
+      </div>
+      <p><b>定位：</b>轻量、类型安全、Python 原生的 Agent 框架。它最像“把现有后端里的 LLM 调用升级成可调用工具、可校验输出、可追踪运行过程的智能体层”。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>优势明显。公司网关是 OpenAI Chat Completions 兼容协议，PydanticAI 可以通过 OpenAI provider 指向自定义 <code>base_url</code>，不需要 Anthropic/OpenAI 协议转换。</span></div>
+        <div class="dim"><b>结构化输出</b><span>最强之一。输出直接落到 Pydantic 模型，失败后可重试或进入业务校验，很适合“任务拆解、验收标准、结项总结”这类固定结构。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>工具函数和 MCP toolset 都能自然挂载，适合逐步接搜索、知识库、项目记录、业务 API。</span></div>
+        <div class="dim"><b>Skill</b><span>不是绝对强项。可以用第三方 skills 包或自建 <code>load_skill</code> 工具实现渐进披露，但不是像 Claude Skills 那样的原生主能力。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>偏“自己设计”。项目记忆、知识库、向量检索建议继续放在自有 Postgres/pgvector 或 MCP 工具里。</span></div>
+        <div class="dim"><b>编排/审批</b><span>单 Agent 或少量协作足够；复杂长流程、跨天暂停、状态恢复不如 LangGraph，需要自有 run state 或外部 durable engine。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>和当前 Python/FastAPI/Pydantic 技术栈最一致，团队学习成本低。</li>
+            <li>结构化输出是核心能力，不是后补功能。</li>
+            <li>自定义网关接入链路短，计费 hook 可以继续保留在现有 GatewayClient 下方。</li>
+            <li>足够轻，不会一开始就引入复杂工作流引擎。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>不自带完整长期记忆系统，需要把记忆/RAG 当成工具建设。</li>
+            <li>Skill 渐进披露不是第一方强项，需要选第三方包或自建。</li>
+            <li>复杂流程持久化不是它的核心卖点，长审批流要额外设计。</li>
+            <li>版本演进快，建议先钉稳定版本，避免频繁跟随主线变动。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它不如 LangGraph 擅长复杂流程，不如 Letta 擅长长期记忆，不如 Claude SDK 擅长原生 Skills；但在“接现有网关 + 结构化输出 + 嵌入后端 + 成本可控”这组组合约束上最均衡。</div>
+    </article>
+
+    <article class="panel fw" id="langgraph">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank">#2</span><h3>LangGraph</h3><span class="badge strong">复杂流程最强备选</span></div>
+        <span class="note">适合：多阶段状态机、长任务、审批流、恢复</span>
+      </div>
+      <p><b>定位：</b>它不是最轻的 Agent SDK，而是面向长时间运行、可恢复、可检查状态的 Agent 编排运行时。官方定位也强调 durable execution、human-in-the-loop 和 persistence。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>可行，但比 PydanticAI 多一层。可以通过 LangChain 模型适配或自定义 BaseChatModel 包住公司网关。</span></div>
+        <div class="dim"><b>结构化输出</b><span>能做，但结构化输出不是它最突出的卖点。若最终要落 Pydantic 模型，仍要设计 schema 和验证边界。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>LangChain 工具体系成熟，MCP adapter 生态也强，适合接大量工具。</span></div>
+        <div class="dim"><b>Skill</b><span>通过 Deep Agents / middleware 路线可以做渐进披露，但这部分相对新，稳定性要验证。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>短期状态、长期记忆、RAG 生态都强，尤其适合状态和检索都很重的系统。</span></div>
+        <div class="dim"><b>编排/审批</b><span>最强维度。节点级状态、checkpoint、interrupt/resume、人工修改状态，都比轻量 SDK 更完整。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>复杂流程、分支、循环、审批和恢复能力最完整。</li>
+            <li>适合把“AI 员工”做成多个阶段组成的可审计流程。</li>
+            <li>能把人放进流程中间，而不是只在最后看结果。</li>
+            <li>记忆和 RAG 生态比 PydanticAI 自带能力更丰富。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>抽象更重，团队需要理解 graph、state、checkpoint、thread 等概念。</li>
+            <li>简单 Agent 动作用它可能过度设计。</li>
+            <li>自定义网关与成本拆分仍要自己封装，不会自动继承现有账单语义。</li>
+            <li>LangChain/LangGraph/Deep Agents 组合面较宽，版本和边界要管住。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它在“流程可控和恢复”上强过 PydanticAI、OpenAI SDK、CrewAI；但在“快速嵌入一个后端动作”上比 PydanticAI 重，在“RAG 专项”上不如 LlamaIndex 聚焦。</div>
+    </article>
+
+    <article class="panel fw" id="openai-agents">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank">#3</span><h3>OpenAI Agents SDK</h3><span class="badge mid">官方生态备选</span></div>
+        <span class="note">适合：OpenAI 生态、handoff、guardrails、MCP</span>
+      </div>
+      <p><b>定位：</b>OpenAI 官方 Agent SDK，核心概念包括 Agent、Runner、tools、handoffs、guardrails、sessions、MCP。它适合想跟 OpenAI 官方范式保持一致的团队。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>可接 OpenAI 兼容网关，但要主动选择 Chat Completions 兼容路径，并禁用或改造默认 tracing/hosted tools。</span></div>
+        <div class="dim"><b>结构化输出</b><span>output_type、guardrails 都不错，适合最终输出校验。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>强。工具、MCP、handoff 都是官方重点能力。</span></div>
+        <div class="dim"><b>Skill</b><span>普通 Agent 下不是最顺，sandbox/capabilities 路线更强；若不使用 sandbox，需要自建 Skill loader。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>sessions 能做对话记忆；语义 RAG 或知识库通常要自己接，或者走 OpenAI hosted 能力。</span></div>
+        <div class="dim"><b>编排/审批</b><span>handoff 和审批中断能力强，适合多 Agent 分工和人工确认。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>官方维护，概念完整，工具调用和 handoff 设计清晰。</li>
+            <li>guardrails 和 structured output 对生产场景有价值。</li>
+            <li>MCP 支持成熟，适合挂外部工具。</li>
+            <li>如果未来更多使用 OpenAI Responses/hosted tools，收益会上升。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>当前公司网关虽然 OpenAI 兼容，但不等于 OpenAI 后端，hosted tools 不一定可用。</li>
+            <li>默认 tracing 和部分平台能力可能假设 OpenAI API key，需要显式关闭或替换。</li>
+            <li>RAG/知识库不如 LlamaIndex 专业。</li>
+            <li>和 FastAPI/Pydantic 输出模型的贴合度不如 PydanticAI 直接。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它比 PydanticAI 更像完整官方 Agent 产品路线，比 LangGraph 更轻；但自定义网关下可用能力会打折，不能把 OpenAI 托管能力直接当成本项目能力。</div>
+    </article>
+
+    <article class="panel fw" id="agno">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#4</span><h3>Agno</h3><span class="badge mid">产品化能力完整</span></div>
+        <span class="note">适合：快速做带记忆、知识、工具、guardrails 的 Agent 产品</span>
+      </div>
+      <p><b>定位：</b>Agno 更像一个全功能 Agent 应用框架。官方文档把 memory、knowledge、storage、human-in-the-loop、guardrails、tracing 都放进 Agent 能力体系里。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>OpenAILike 路线理论上可接，但现有网关的成本字段、reasoning 参数、json_schema 细节需要实测。</span></div>
+        <div class="dim"><b>结构化输出</b><span>支持不错，能满足常规结构化输出，但和现有 Pydantic/FastAPI 合同不如 PydanticAI 贴近。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>强，工具、MCP、AgentOS 方向丰富。</span></div>
+        <div class="dim"><b>Skill</b><span>比 PydanticAI 更产品化，但需要确认和本地 SKILL.md 方法论是否完全契合。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>强。memory、knowledge、storage 是它的核心组合能力。</span></div>
+        <div class="dim"><b>编排/审批</b><span>human-in-the-loop、guardrails、sessions 有官方路径，适合做完整 Agent 产品。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>内置能力多，能较快做出“有记忆、有知识库、有工具”的 Agent 应用。</li>
+            <li>产品叙事完整，不需要自己拼很多小库。</li>
+            <li>适合从原型快速进入可演示产品。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>能力多也意味着边界更宽，和现有系统合同对齐需要实测。</li>
+            <li>成本归因、网关返回包、业务日志要确认能否无损接入。</li>
+            <li>相对 PydanticAI，可能更像“换一套 Agent 应用框架”，不是只加一层运行时。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它比 PydanticAI 自带更多 memory/knowledge/storage 能力，比 CrewAI 更偏工程化平台；但在“严格保留现有网关和计费主链路”上没有 PydanticAI 稳。</div>
+    </article>
+
+    <article class="panel fw" id="llamaindex">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#5</span><h3>LlamaIndex Workflows</h3><span class="badge mid">RAG/知识库强项</span></div>
+        <span class="note">适合：文档、索引、检索增强、知识库流程</span>
+      </div>
+      <p><b>定位：</b>LlamaIndex 的主场是数据和知识。Workflows 是事件驱动编排抽象，可以串步骤、做抽取、做 RAG flow，也能构建 agent，但它最强的价值仍在知识层。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>可以接自定义 LLM，但不是最省事的接入路线。</span></div>
+        <div class="dim"><b>结构化输出</b><span>适合文档抽取和结构化检索结果，但作为通用 AI 员工动作运行时不是最直接。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>工具能力够用，但不是它的最大优势。</span></div>
+        <div class="dim"><b>Skill</b><span>SKILL.md 渐进披露需要自建。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>最强维度。文档加载、索引、retriever、RAG pipeline 是主场。</span></div>
+        <div class="dim"><b>编排/审批</b><span>Workflows 可编排步骤，但若要复杂人工审批和持久恢复，LangGraph 更强。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>知识库、文档检索、RAG 和抽取能力成熟。</li>
+            <li>适合作为 AI 员工背后的知识工具层。</li>
+            <li>事件驱动 Workflow 可以把检索、抽取、总结串起来。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>不是当前“AI 员工动作运行时”的最佳主框架。</li>
+            <li>结构化业务输出、审批、成本归因仍需外层系统管理。</li>
+            <li>若把它当总框架，容易把问题变成知识库工程而不是 Agent 运行时工程。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它在 RAG 上强过 PydanticAI、OpenAI SDK、CrewAI 的常规能力；但在 Agent 运行时、审批、网关成本控制上不如 PydanticAI/LangGraph 直接。</div>
+    </article>
+
+    <article class="panel fw" id="google-adk">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#6</span><h3>Google ADK</h3><span class="badge mid">Google 生态优先时可选</span></div>
+        <span class="note">适合：Gemini、Vertex AI、多 Agent 和 session state</span>
+      </div>
+      <p><b>定位：</b>Google Agent Development Kit 适合在 Google/Gemini/Vertex 生态里构建多 Agent 应用。它有 session state、多 Agent 协作、工具和部署路线。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>可以通过 LiteLLM 或自定义模型接入，但不是最自然路径。</span></div>
+        <div class="dim"><b>结构化输出</b><span>可用，但和当前 Pydantic 数据合同不如 PydanticAI 贴合。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>工具和多 Agent 能力强，Google 生态内集成更顺。</span></div>
+        <div class="dim"><b>Skill</b><span>没有与本项目 SKILL.md 方法论完全对应的一等抽象。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>Vertex/Google 路线强，自建路线会更 DIY。</span></div>
+        <div class="dim"><b>编排/审批</b><span>session state 和多 Agent 通信较强，适合 Google 体系内的复杂应用。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>Google 背书，适合 Gemini 和 Vertex AI 体系。</li>
+            <li>多 Agent、session state、工具接入能力完整。</li>
+            <li>如果公司基础设施在 GCP，后续部署和治理会更自然。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>当前项目不是 Google 生态优先，直接收益有限。</li>
+            <li>自定义网关和成本拆分要额外适配。</li>
+            <li>方法论 Skill 和现有 FastAPI/Pydantic 合同不是天然一体。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>如果已经在 Google Cloud 上，它比 PydanticAI 更平台化；但在当前项目上下文里，PydanticAI 接入更直接，LangGraph 流程控制更强。</div>
+    </article>
+
+    <article class="panel fw" id="claude-sdk">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#7</span><h3>Claude Agent SDK</h3><span class="badge mid">Claude 原生协议下很强</span></div>
+        <span class="note">适合：Claude/Anthropic 原生、MCP、Skills、权限控制</span>
+      </div>
+      <p><b>定位：</b>它是 Claude Code 能力的程序化 SDK 路线，MCP、工具权限、Skills 渐进披露都非常贴近“AI 员工会按方法论调用工具”的理想形态。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>当前最大问题。公司网关是 OpenAI 兼容协议时，它需要协议转换；如果未来切到 Anthropic Messages 协议，排名会显著上升。</span></div>
+        <div class="dim"><b>结构化输出</b><span>Claude 能力强，但业务落库仍需要我们把输出合同和校验层设计好。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>最强之一。MCP server、allowed tools、权限控制都很成熟。</span></div>
+        <div class="dim"><b>Skill</b><span>最强。Claude Skills 官方采用渐进披露：先加载名称描述，触发后加载完整 SKILL.md，必要时再读资源文件。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>不是内置知识库平台，更适合通过 MCP 或工具接外部知识源。</span></div>
+        <div class="dim"><b>编排/审批</b><span>权限、hooks、工具审批很适合人在环控制。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>MCP 和 Skills 体验最贴近本项目“方法论能力包”的目标。</li>
+            <li>权限控制、allowed tools、用户确认机制成熟。</li>
+            <li>如果模型和网关都标准化到 Claude，开发体验会非常好。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>当前网关协议不匹配，需要 LiteLLM 或自建转换层。</li>
+            <li>不是模型无关的通用 Python 后端 SDK，生态绑定更强。</li>
+            <li>现有成本日志和结构化落库仍需要外层系统兜底。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它在 Skills/MCP 上强过 PydanticAI 和 OpenAI SDK，但在当前网关合同下输给 PydanticAI。若公司明确改为 Claude 原生协议，它会从低优先级变成第一梯队。</div>
+    </article>
+
+    <article class="panel fw" id="crewai">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#8</span><h3>CrewAI</h3><span class="badge mid">角色制原型友好</span></div>
+        <span class="note">适合：AI 员工团队叙事、crew、flows、演示型多 Agent</span>
+      </div>
+      <p><b>定位：</b>CrewAI 的产品语言很接近“多个角色组成一个 AI 团队”。官方文档强调 agents、crews、flows、guardrails、memory、knowledge、observability。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>多模型支持可行，但需要验证公司网关的响应格式、成本字段和模型参数是否能顺利传递。</span></div>
+        <div class="dim"><b>结构化输出</b><span>支持 Pydantic 结构化输出，但严格程度和调试可控性不如 PydanticAI。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>强，工具生态和 MCP 接入都适合快速搭建。</span></div>
+        <div class="dim"><b>Skill</b><span>角色、任务、skills 叙事强，产品经理容易理解。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>内置 memory 和 knowledge，适合演示和中等复杂度应用。</span></div>
+        <div class="dim"><b>编排/审批</b><span>Flows 能做流程，但生产级严格审批、长任务恢复和成本归因要实测。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>“AI 员工团队”的业务叙事最直观。</li>
+            <li>上手快，适合演示多角色协作。</li>
+            <li>memory、knowledge、flows 等能力开箱即用。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>抽象偏产品化，底层行为和成本归因不如 PydanticAI 可控。</li>
+            <li>复杂场景下 role/crew 容易变成提示词工程，而不是严格流程工程。</li>
+            <li>如果核心目标是“稳定落库的单动作 AI 员工”，它可能比需要的更重。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它比 PydanticAI 更适合做业务演示，比 LangGraph 更容易讲给非技术听；但生产可控性、结构化落库和精确账单链路上不如 PydanticAI/LangGraph 稳。</div>
+    </article>
+
+    <article class="panel fw" id="letta">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#9</span><h3>Letta</h3><span class="badge mid">长期记忆最强</span></div>
+        <span class="note">适合：状态化 Agent、长期记忆、自编辑记忆</span>
+      </div>
+      <p><b>定位：</b>Letta 的核心不是轻量 Agent SDK，而是记忆优先的状态化 Agent 平台。官方强调 agent 能维护 memory blocks、messages、tools，并把状态持久化到数据库。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>不是当前强项。它不是围绕公司现有 OpenAI-compatible 网关合同设计的。</span></div>
+        <div class="dim"><b>结构化输出</b><span>适合长对话和状态化 Agent，不适合作为简单“动作输入到结构化输出”的第一运行时。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>强，支持工具和 MCP。</span></div>
+        <div class="dim"><b>Skill</b><span>Letta Code 里 Skills 和记忆结合有优势，但用于本项目 headless 后端还需要验证。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>最强。核心记忆、外部记忆、消息历史、记忆块自编辑都非常贴合长期 AI 员工。</span></div>
+        <div class="dim"><b>编排/审批</b><span>状态持久强，但业务流程编排不是主场，仍需外层工作流。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>长期记忆和状态化 Agent 设计最深入。</li>
+            <li>适合需要“越用越懂项目/用户/组织”的 Agent。</li>
+            <li>可以作为未来独立记忆服务或知识上下文层。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>运行时较重，通常需要独立服务和持久化组件。</li>
+            <li>不适合作为当前结构化 AI 员工动作的最小切入点。</li>
+            <li>公司网关、计费、业务日志链路需要额外整合。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>它在长期记忆上强过所有候选；但在“先把事务拆解/验收/结项跑起来”这件事上，PydanticAI 更轻，LangGraph 更适合流程，LlamaIndex 更适合知识库。</div>
+    </article>
+
+    <article class="panel fw" id="autogen-maf">
+      <div class="fw-head">
+        <div class="fw-title"><span class="rank alt">#10</span><h3>AutoGen / Microsoft Agent Framework</h3><span class="badge mid">Microsoft 生态观察项</span></div>
+        <span class="note">适合：Microsoft/Azure、企业工作流、多 Agent</span>
+      </div>
+      <p><b>定位：</b>AutoGen 曾经是多 Agent 会话框架的重要选择；Microsoft Agent Framework 则把 AutoGen 和 Semantic Kernel 的方向合并到新一代 Agent/Workflow 体系里，强调 type safety、middleware、telemetry、MCP、workflow checkpoint 和 human-in-the-loop。</p>
+      <div class="dim-list">
+        <div class="dim"><b>网关接入</b><span>AutoGen 的 OpenAI-compatible base_url 路线对公司网关友好；MAF 也有多 provider 方向。</span></div>
+        <div class="dim"><b>结构化输出</b><span>能做，但要注意不要和公司网关已有 response_format/json_schema 合同冲突。</span></div>
+        <div class="dim"><b>工具/MCP</b><span>强，多 Agent、工具、MCP 都是核心方向。</span></div>
+        <div class="dim"><b>Skill</b><span>SKILL.md 渐进披露不是核心强项，通常需要自建。</span></div>
+        <div class="dim"><b>记忆/RAG</b><span>AutoGen 有 Memory protocol 和多种后端，MAF 有 context providers。</span></div>
+        <div class="dim"><b>编排/审批</b><span>MAF 的 graph workflows、checkpoint、human-in-the-loop 对企业流程有吸引力。</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>优势</h4>
+          <ul>
+            <li>多 Agent 会话和企业工作流经验丰富。</li>
+            <li>Microsoft/Azure 生态内治理、遥测和企业集成有潜力。</li>
+            <li>AutoGen 对 OpenAI-compatible 网关的适配思路清晰。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>缺点</h4>
+          <ul>
+            <li>AutoGen 与 MAF 的迁移和演进关系需要谨慎判断。</li>
+            <li>如果不是 Microsoft/Azure 生态，框架收益不如 PydanticAI 直接。</li>
+            <li>技能渐进披露和现有业务方法论要自己做。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare"><b>和其他框架比：</b>Microsoft 路线在企业工作流和治理上有长期潜力；但当前项目要快速落地 AI 员工动作，PydanticAI 更小，LangGraph 更聚焦流程，OpenAI SDK 更贴近通用 Agent SDK。</div>
+    </article>
+  </section>
+
+  <section>
+    <h2>5. 按决策偏好反向选择</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>如果你最看重</th>
+            <th>优先选择</th>
+            <th>为什么</th>
+            <th>不要忽略的代价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>尽快嵌入现有 FastAPI 后端</td>
+            <td>PydanticAI</td>
+            <td>结构化输出、Pydantic 模型、OpenAI-compatible 网关最贴合。</td>
+            <td>复杂流程和长期记忆要自己补。</td>
+          </tr>
+          <tr>
+            <td>复杂审批流、跨天暂停恢复</td>
+            <td>LangGraph</td>
+            <td>checkpoint、interrupt/resume、state graph 是核心能力。</td>
+            <td>学习曲线和工程复杂度最高。</td>
+          </tr>
+          <tr>
+            <td>OpenAI 官方 Agent 范式</td>
+            <td>OpenAI Agents SDK</td>
+            <td>Agent、Runner、tools、handoff、guardrails 体系完整。</td>
+            <td>自定义网关下 hosted tools/tracing 要谨慎。</td>
+          </tr>
+          <tr>
+            <td>知识库和 RAG</td>
+            <td>LlamaIndex</td>
+            <td>文档、索引、retriever、RAG pipeline 是主场。</td>
+            <td>不建议直接替代主 Agent 运行时。</td>
+          </tr>
+          <tr>
+            <td>长期记忆和状态化 Agent</td>
+            <td>Letta</td>
+            <td>memory blocks、消息历史、外部记忆和自编辑记忆很强。</td>
+            <td>运行时较重，和当前网关/计费链路要整合。</td>
+          </tr>
+          <tr>
+            <td>Claude 原生 Skills 和 MCP</td>
+            <td>Claude Agent SDK</td>
+            <td>Skills 渐进披露和 MCP/权限控制体验最好。</td>
+            <td>当前 OpenAI 兼容网关下协议不匹配。</td>
+          </tr>
+          <tr>
+            <td>业务演示和多角色叙事</td>
+            <td>CrewAI</td>
+            <td>crew/role/task 的概念最容易讲清楚。</td>
+            <td>生产级可控性和成本归因要额外验证。</td>
+          </tr>
+          <tr>
+            <td>Microsoft/Azure 企业生态</td>
+            <td>Microsoft Agent Framework</td>
+            <td>企业工作流、middleware、telemetry、checkpoint 路线完整。</td>
+            <td>需要接受 Microsoft 生态和框架迁移节奏。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. 推荐落地路线</h2>
+    <div class="decision">
       <article class="panel good">
-        <h3>首选：PydanticAI</h3>
-        <p>适合把「事务拆解、验收、结项归纳」做成可控、可校验、可落库的 AI 员工能力。</p>
-        <ul>
-          <li>接公司网关最顺。</li>
-          <li>结构化输出能力强。</li>
-          <li>和 FastAPI / Pydantic 技术栈一致。</li>
-          <li>MCP、工具调用、人工审批都有可落地路径。</li>
-        </ul>
-      </article>
-      <article class="panel">
-        <h3>备选：LangGraph</h3>
-        <p>如果未来重点变成复杂流程编排、长期暂停恢复、多节点状态机，LangGraph 更值得考虑。</p>
-        <ul>
-          <li>流程图表达更清楚。</li>
-          <li>适合复杂分支和状态管理。</li>
-          <li>代价是开发复杂度更高。</li>
-        </ul>
-      </article>
-      <article class="panel">
-        <h3>备选：OpenAI Agents SDK</h3>
-        <p>如果团队希望贴近 OpenAI 官方生态，可以作为第二梯队观察。</p>
-        <ul>
-          <li>工具、MCP、护栏能力完整。</li>
-          <li>部分能力绑定 OpenAI 后端。</li>
-          <li>接自定义网关时要避开默认追踪和托管工具。</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2>2. 本项目真正需要什么</h2>
-    <div class="two">
-      <div class="panel">
-        <h3>业务侧关心的能力</h3>
-        <ul>
-          <li><b>结果稳定：</b>AI 员工输出的任务、验收标准、结项总结必须结构清楚，不能每次格式都变。</li>
-          <li><b>过程可控：</b>涉及审批、费用、项目状态变化时，需要人工确认，不能让模型直接越权执行。</li>
-          <li><b>可解释：</b>要能看到 AI 为什么这么拆任务、用了哪些资料、花了多少成本。</li>
-          <li><b>可迭代：</b>后续能继续接入知识库、项目记忆、搜索工具和更多业务工具。</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>技术侧关心的能力</h3>
-        <ul>
-          <li>能接现有公司网关，不重写大模型调用层。</li>
-          <li>能用 Pydantic 模型校验输出，再进入数据库。</li>
-          <li>能把 MCP、搜索、知识库做成工具。</li>
-          <li>能保留现有 token、费用、日志记录。</li>
-          <li>能在 FastAPI 和后台 worker 里自然运行。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>3. 为什么 PydanticAI 排第一</h2>
-    <div class="decision-list">
-      <article class="panel tight">
-        <h3>网关接入成本最低</h3>
-        <p>公司网关当前走 OpenAI Chat Completions 兼容协议。PydanticAI 可以通过 OpenAIProvider 指向自定义 <code>base_url</code>，不需要把调用链改成另一套协议。</p>
-      </article>
-      <article class="panel tight">
-        <h3>结构化输出最贴合现有后端</h3>
-        <p>AI 员工最终要落库的是结构化对象，不是自由文本。PydanticAI 的输出类型直接用 Pydantic 模型，对 FastAPI 项目很自然。</p>
-      </article>
-      <article class="panel tight">
-        <h3>工具和 MCP 能逐步接入</h3>
-        <p>搜索、读项目记忆、查知识库、调用业务接口，都可以包装成工具。MCP 服务器也可以作为工具集挂载。</p>
-      </article>
-      <article class="panel tight">
-        <h3>便于保留现有计费和日志</h3>
-        <p>不要把成本统计交给框架黑盒。建议继续保留现有 GatewayClient 的费用解析和 ComputeCallLog 记录，只在外层接入智能体框架。</p>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2>4. 主要候选框架对比</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>排序</th>
-          <th>框架</th>
-          <th>适配度</th>
-          <th>适合什么场景</th>
-          <th>主要风险</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="rank">1</td>
-          <td><b>PydanticAI</b></td>
-          <td class="fit best">最推荐</td>
-          <td>Python/FastAPI 后端、结构化输出、轻量智能体、接自定义网关。</td>
-          <td>V2 版本刚切换，建议先钉 V1；记忆和持久化要自己补。</td>
-        </tr>
-        <tr>
-          <td class="rank">2</td>
-          <td><b>OpenAI Agents SDK</b></td>
-          <td class="fit ok">可选</td>
-          <td>希望贴近 OpenAI 官方生态，重视工具、MCP、护栏和会话管理。</td>
-          <td>部分托管能力依赖 OpenAI 后端；自定义网关下需要关闭或替换默认追踪。</td>
-        </tr>
-        <tr>
-          <td class="rank">3</td>
-          <td><b>LangGraph</b></td>
-          <td class="fit ok">强备选</td>
-          <td>复杂流程、状态机、长流程人工介入、暂停恢复。</td>
-          <td>代码和概念更重；如果只是几个 AI 员工动作，可能过度设计。</td>
-        </tr>
-        <tr>
-          <td class="rank">4</td>
-          <td><b>Agno</b></td>
-          <td class="fit ok">观察</td>
-          <td>快速搭建带工具、知识库和多智能体能力的应用。</td>
-          <td>和现有网关、计费、严格结构化输出的贴合度不如前三。</td>
-        </tr>
-        <tr>
-          <td class="rank">5</td>
-          <td><b>LlamaIndex Workflows</b></td>
-          <td class="fit ok">局部适合</td>
-          <td>知识库、检索增强、文档问答非常重的场景。</td>
-          <td>更像知识库工作流平台，不是当前 AI 员工运行时的最佳主框架。</td>
-        </tr>
-        <tr>
-          <td class="rank">6</td>
-          <td><b>Google ADK</b></td>
-          <td class="fit ok">特定条件适合</td>
-          <td>团队主要使用 Google Cloud 和 Gemini 生态。</td>
-          <td>当前项目不是 Google 技术栈优先，迁移收益不明显。</td>
-        </tr>
-        <tr>
-          <td class="rank">7</td>
-          <td><b>Claude Agent SDK</b></td>
-          <td class="fit no">不优先</td>
-          <td>模型和网关都是 Anthropic/Claude 原生协议时。</td>
-          <td>当前网关不是 Anthropic 协议，接入会多一层转换。</td>
-        </tr>
-        <tr>
-          <td class="rank">8</td>
-          <td><b>CrewAI</b></td>
-          <td class="fit no">不优先</td>
-          <td>角色分工清晰的原型、多智能体协作演示。</td>
-          <td>对生产级结构化输出、计费、审批和状态恢复的控制不够细。</td>
-        </tr>
-        <tr>
-          <td class="rank">9</td>
-          <td><b>Letta</b></td>
-          <td class="fit no">不优先</td>
-          <td>长期记忆是核心产品能力的智能体。</td>
-          <td>记忆能力强，但作为当前项目主运行时偏重。</td>
-        </tr>
-        <tr>
-          <td class="rank">10</td>
-          <td><b>AutoGen / Microsoft Agent Framework</b></td>
-          <td class="fit ok">谨慎观察</td>
-          <td>多智能体团队协作、显式状态保存、微软生态。</td>
-          <td>AutoGen 与新框架演进关系需要继续观察，短期不适合作为首选。</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>5. 选型打分摘要</h2>
-    <div class="grid">
-      <article class="panel tight">
-        <h3>PydanticAI</h3>
-        <div class="score"><span>网关</span><div class="bar"><span style="width:96%"></span></div></div>
-        <div class="score"><span>结构化输出</span><div class="bar"><span style="width:96%"></span></div></div>
-        <div class="score"><span>落地成本</span><div class="bar"><span style="width:88%"></span></div></div>
-        <p class="note">结论：最符合当前项目，不需要先引入复杂工作流引擎。</p>
-      </article>
-      <article class="panel tight">
-        <h3>LangGraph</h3>
-        <div class="score"><span>流程编排</span><div class="bar"><span style="width:95%"></span></div></div>
-        <div class="score"><span>人工介入</span><div class="bar"><span style="width:88%"></span></div></div>
-        <div class="score"><span>落地成本</span><div class="bar"><span style="width:58%"></span></div></div>
-        <p class="note">结论：流程复杂到一定程度后再切入更合适。</p>
-      </article>
-      <article class="panel tight">
-        <h3>OpenAI Agents SDK</h3>
-        <div class="score"><span>官方生态</span><div class="bar"><span style="width:90%"></span></div></div>
-        <div class="score"><span>工具能力</span><div class="bar"><span style="width:86%"></span></div></div>
-        <div class="score"><span>自定义网关</span><div class="bar"><span style="width:72%"></span></div></div>
-        <p class="note">结论：能力完整，但要避开和 OpenAI 后端绑定的部分。</p>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2>6. 推荐落地方式</h2>
-    <div class="two">
-      <div class="panel">
-        <h3>第一阶段：先做一个最小可用版本</h3>
-        <ul>
-          <li>选择一个 AI 员工动作，例如「事务拆解」。</li>
-          <li>用 Pydantic 模型定义输出结构。</li>
-          <li>把项目记忆、知识库查询、搜索能力包装成工具。</li>
-          <li>继续使用现有公司网关和计费记录，不改账单主链路。</li>
-          <li>保留业务校验：模型输出通过后，再做 Python 规则校验。</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>第二阶段：再补生产能力</h3>
-        <ul>
-          <li>增加人工审批点：涉及状态变更、费用、对外动作时暂停等待确认。</li>
-          <li>增加运行日志：记录工具调用、输入输出、token 和费用。</li>
-          <li>增加失败恢复：长任务失败后能定位在哪一步失败。</li>
-          <li>如果流程变复杂，再评估是否引入 LangGraph 或持久化执行引擎。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>7. 需要提前接受的取舍</h2>
-    <div class="grid">
-      <article class="panel warn">
-        <h3>不要一次性追求全能框架</h3>
-        <p>当前最重要的是把 AI 员工动作稳定跑起来，并能被业务验证。复杂编排可以后置。</p>
+        <h3>当前阶段：PydanticAI 作为主运行时</h3>
+        <ol>
+          <li>先选一个 AI 员工动作，例如「事务拆解」。</li>
+          <li>用 Pydantic 模型定义输出结构，并保留 Python 二次业务校验。</li>
+          <li>公司网关继续作为唯一大模型调用和计费来源。</li>
+          <li>知识库、项目记忆、搜索工具先作为 function tool 或 MCP tool 接入。</li>
+          <li>需要人工确认的动作先用业务状态机控制，不急着引入大型工作流。</li>
+        </ol>
       </article>
       <article class="panel warn">
-        <h3>记忆和知识库要自己设计</h3>
-        <p>PydanticAI 不自带完整记忆系统。项目记忆、组织知识库、向量检索仍然需要我们按业务语义建设。</p>
-      </article>
-      <article class="panel risk">
-        <h3>版本要钉住</h3>
-        <p>PydanticAI 正在经历版本演进。建议先使用稳定的 V1 线，等 V2 稳定后再规划迁移。</p>
+        <h3>触发升级的条件</h3>
+        <ul>
+          <li>如果审批流变成多阶段、跨天、可修改状态，升级评估 LangGraph。</li>
+          <li>如果知识库检索成为核心瓶颈，引入 LlamaIndex 作为 RAG 层。</li>
+          <li>如果长期记忆成为核心产品卖点，把 Letta 作为独立记忆服务评估。</li>
+          <li>如果网关切到 Claude/Anthropic 原生协议，重新评估 Claude Agent SDK。</li>
+        </ul>
       </article>
     </div>
   </section>
 
   <section>
-    <h2>8. 给最终决策人的判断</h2>
-    <div class="panel good">
-      <p><b>我的建议是：</b>当前不要选最复杂、最宏大的智能体框架，而要选最容易嵌入现有系统、最能保证结构化结果和成本可控的框架。按这个标准，PydanticAI 是最稳的第一选择。</p>
-      <p>只有当后续 AI 员工变成大量分支、长时间挂起、多角色协同的流程系统时，才需要把 LangGraph 或更重的工作流框架提到第一优先级。</p>
-    </div>
+    <h2>7. 资料口径</h2>
+    <p>本页基于现有调研文档和官方文档快速校准，重点不是追逐每个框架最新小版本，而是服务当前项目的技术选型判断。</p>
+    <ul class="source-list">
+      <li><a href="https://pydantic.dev/docs/ai/core-concepts/output/">PydanticAI Output 文档</a></li>
+      <li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph Overview</a></li>
+      <li><a href="https://openai.github.io/openai-agents-python/agents/">OpenAI Agents SDK Agents</a></li>
+      <li><a href="https://openai.github.io/openai-agents-python/running_agents/">OpenAI Agents SDK Running agents</a></li>
+      <li><a href="https://docs.agno.com/agents/overview">Agno Agents Overview</a></li>
+      <li><a href="https://docs.llamaindex.ai/en/stable/api_reference/workflow/workflow/">LlamaIndex Workflow</a></li>
+      <li><a href="https://adk.dev/agents/multi-agents/">Google ADK Multi-agent docs</a></li>
+      <li><a href="https://code.claude.com/docs/en/agent-sdk/mcp">Claude Agent SDK MCP</a></li>
+      <li><a href="https://claude.com/docs/skills/overview">Claude Skills Overview</a></li>
+      <li><a href="https://docs.crewai.com/">CrewAI Documentation</a></li>
+      <li><a href="https://docs.letta.com/guides/core-concepts/stateful-agents">Letta Stateful Agents</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework Overview</a></li>
+    </ul>
   </section>
 
-  <p class="footer">本文档为精简决策版，保留核心结论、选择依据、候选对比和落地建议；框架名称、协议名和代码标识保留英文原名，便于研发查证。</p>
+  <p class="footer">结论边界：如果公司网关协议、主模型、基础设施生态或审批流程复杂度发生变化，排序也应随之重排。当前排序只针对“OpenAI-compatible 公司网关 + Python/FastAPI 后端 + AI 员工结构化动作”这个前提。</p>
 </main>
 </body>
 </html>
